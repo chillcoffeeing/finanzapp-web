@@ -1,0 +1,173 @@
+/* ============================================================
+   Design Tokens — 5-color palette, two themes
+   Primitives → semantics. Components consume only --s-* via
+   Tailwind utilities (bg-bg, text-fg-muted, rounded-card, ...).
+   ============================================================ */
+
+@layer tokens {
+  :root {
+    /* ------------------------------------------------------------
+       PRIMITIVES — the 5 brand colors
+       ------------------------------------------------------------ */
+    /* Dark-theme palette */
+    --p-indigo-velvet:        #3d348b;
+    --p-medium-slate-blue:    #7678ed;
+    --p-amber-flame:          #f7b801;
+    --p-tiger-orange:         #f18701;
+    --p-cayenne-red:          #f35b04;
+
+    /* Light-theme palette */
+    --p-thistle:              #cabac8;
+    --p-red:                  #ff101f;
+    --p-icy-blue:             #b2ddf7;
+    --p-frosted-blue:         #81d6e3;
+    --p-tropical-teal:        #4cb5ae;
+
+    /* Neutrals derived from the brand (warm off-black/white) */
+    --p-ink:                  #0e0b1f;  /* darker than indigo-velvet */
+    --p-ink-soft:             #15102a;
+    --p-chalk:                #faf8ff;
+    --p-chalk-soft:           #f1eefa;
+
+    /* Shape */
+    --p-radius-sm: 0.5rem;
+    --p-radius-md: 0.75rem;
+    --p-radius-lg: 1rem;
+    --p-radius-full: 9999px;
+
+    /* Fonts */
+    --p-font-sans:    'Inter Tight', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --p-font-display: 'Sora', 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+    --p-font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  /* ============================================================
+     SEMANTIC TOKENS — DARK (default)
+     Base: ink. Accent: amber-flame. Warnings climb the warm ramp
+     (amber → tiger → cayenne) for progressive urgency.
+     ============================================================ */
+  :root,
+  [data-theme="dark"] {
+    /* Surfaces */
+    --s-bg:             var(--p-ink);
+    --s-bg-subtle:      var(--p-ink-soft);
+    --s-surface:        color-mix(in oklab, var(--p-indigo-velvet) 25%, var(--p-ink));
+    --s-surface-raised: color-mix(in oklab, var(--p-indigo-velvet) 40%, var(--p-ink));
+    --s-surface-sunken: var(--p-ink);
+
+    /* Borders */
+    --s-border:         color-mix(in oklab, var(--p-medium-slate-blue) 18%, transparent);
+    --s-border-strong:  color-mix(in oklab, var(--p-medium-slate-blue) 40%, transparent);
+
+    /* Text */
+    --s-fg:             var(--p-chalk);
+    --s-fg-muted:       color-mix(in oklab, var(--p-medium-slate-blue) 65%, var(--p-chalk));
+    --s-fg-subtle:      color-mix(in oklab, var(--p-medium-slate-blue) 50%, var(--p-ink));
+    --s-fg-inverted:    var(--p-ink);
+
+    /* Accent */
+    --s-accent:         var(--p-amber-flame);
+    --s-accent-hover:   var(--p-tiger-orange);
+    --s-accent-fg:      var(--p-ink);
+
+    /* Signal (progressive warm ramp) */
+    --s-success:        var(--p-amber-flame);
+    --s-warning:        var(--p-tiger-orange);
+    --s-danger:         var(--p-cayenne-red);
+    --s-info:           var(--p-medium-slate-blue);
+
+    /* Finance-domain */
+    --s-income:         var(--p-amber-flame);
+    --s-expense:        var(--p-cayenne-red);
+    --s-balance-fg:     var(--p-chalk);
+    --s-pot-progress:   var(--p-medium-slate-blue);
+    --s-budget-over:    var(--p-cayenne-red);
+
+    /* Chrome */
+    --s-focus-ring:     var(--p-amber-flame);
+    --s-overlay:        color-mix(in oklab, var(--p-ink) 85%, transparent);
+
+    /* Shape */
+    --s-radius-control: var(--p-radius-md);
+    --s-radius-card:    var(--p-radius-lg);
+    --s-radius-pill:    var(--p-radius-full);
+
+    /* Shadows */
+    --s-shadow-card:
+      0 1px 2px rgb(0 0 0 / 0.45),
+      0 18px 42px -14px rgb(0 0 0 / 0.55);
+    --s-shadow-popover:
+      0 28px 72px rgb(0 0 0 / 0.65);
+
+    /* Fonts */
+    --s-font-sans:    var(--p-font-sans);
+    --s-font-display: var(--p-font-display);
+    --s-font-mono:    var(--p-font-mono);
+
+    /* Gradients */
+    --s-gradient-hero:
+      linear-gradient(135deg,
+        var(--p-indigo-velvet) 0%,
+        var(--p-medium-slate-blue) 50%,
+        var(--p-amber-flame) 100%);
+    --s-gradient-panel:
+      linear-gradient(180deg,
+        color-mix(in oklab, var(--p-medium-slate-blue) 6%, transparent) 0%,
+        transparent 60%);
+  }
+
+  /* ============================================================
+     SEMANTIC TOKENS — LIGHT
+     Base: icy-blue tinted white. Accent: tropical-teal (deep,
+     readable). Danger: red. Warm neutral via thistle.
+     ============================================================ */
+  [data-theme="light"] {
+    --s-bg:             color-mix(in oklab, var(--p-icy-blue) 20%, #ffffff);
+    --s-bg-subtle:      color-mix(in oklab, var(--p-icy-blue) 35%, #ffffff);
+    --s-surface:        #ffffff;
+    --s-surface-raised: #ffffff;
+    --s-surface-sunken: color-mix(in oklab, var(--p-icy-blue) 25%, #ffffff);
+
+    --s-border:         color-mix(in oklab, var(--p-thistle) 50%, transparent);
+    --s-border-strong:  var(--p-thistle);
+
+    --s-fg:             var(--p-ink);
+    --s-fg-muted:       color-mix(in oklab, var(--p-ink) 65%, var(--p-tropical-teal));
+    --s-fg-subtle:      color-mix(in oklab, var(--p-thistle) 70%, var(--p-ink));
+    --s-fg-inverted:    #ffffff;
+
+    --s-accent:         var(--p-tropical-teal);
+    --s-accent-hover:   var(--p-frosted-blue);
+    --s-accent-fg:      #ffffff;
+
+    --s-success:        var(--p-tropical-teal);
+    --s-warning:        var(--p-thistle);
+    --s-danger:         var(--p-red);
+    --s-info:           var(--p-frosted-blue);
+
+    --s-income:         var(--p-tropical-teal);
+    --s-expense:        var(--p-red);
+    --s-balance-fg:     var(--p-ink);
+    --s-pot-progress:   var(--p-frosted-blue);
+    --s-budget-over:    var(--p-red);
+
+    --s-focus-ring:     var(--p-tropical-teal);
+    --s-overlay:        color-mix(in oklab, var(--p-ink) 45%, transparent);
+
+    --s-shadow-card:
+      0 1px 2px color-mix(in oklab, var(--p-ink) 8%, transparent),
+      0 10px 28px color-mix(in oklab, var(--p-tropical-teal) 14%, transparent);
+    --s-shadow-popover:
+      0 24px 56px color-mix(in oklab, var(--p-tropical-teal) 22%, transparent);
+
+    --s-gradient-hero:
+      linear-gradient(135deg,
+        var(--p-tropical-teal) 0%,
+        var(--p-frosted-blue) 55%,
+        var(--p-icy-blue) 100%);
+    --s-gradient-panel:
+      linear-gradient(180deg,
+        color-mix(in oklab, var(--p-icy-blue) 30%, transparent) 0%,
+        transparent 60%);
+  }
+}
